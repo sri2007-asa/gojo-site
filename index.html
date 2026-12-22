@@ -4,15 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GOJO SATORU // The Honored One</title>
+<meta name="description" content="A fan-made tribute to Satoru Gojo — the Honored One. Techniques, timeline, matchups, power metrics and the quote vault of the world's strongest jujutsu sorcerer.">
+<meta name="theme-color" content="#020208">
+<meta property="og:type" content="website">
+<meta property="og:title" content="GOJO SATORU // The Honored One">
+<meta property="og:description" content="Throughout Heaven and Earth... the fan site for the world's strongest jujutsu sorcerer. Techniques, timeline, matchups & the quote vault.">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:url" content="https://sri2007-asa.github.io/gojo-site/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GOJO SATORU // The Honored One">
+<meta name="twitter:description" content="Throughout Heaven and Earth... the fan site for the world's strongest jujutsu sorcerer.">
+<meta name="twitter:image" content="og-image.jpg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;600&family=Outfit:wght@300;400;600;700&family=Noto+Sans+JP:wght@400;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div id="progress-bar"></div>
 <div id="loader">
+<video class="loader-gif" src="loading.mp4" autoplay muted playsinline loop></video>
+<div class="loader-grade"></div>
+<div class="loader-details">
 <div class="loader-jp">五条悟</div>
 <div class="loader-bar"><div class="loader-fill"></div></div>
 <div class="loader-text">Initializing Cursed Energy<span class="blink">_</span></div>
+</div>
 </div>
 
 <div id="cursor"></div>
@@ -24,12 +43,32 @@
 <div id="vignette"></div>
 <div id="scanlines"></div>
 
+<div class="gojo-figure" id="gojo-figure" aria-hidden="true">
+<div class="figure-travel">
+<div class="figure-stage">
+<div class="figure-float">
+<div class="figure-aura"></div>
+<div class="figure-ring ring-1"></div>
+<div class="figure-ring ring-2"></div>
+<div class="figure-ring ring-3"></div>
+<div class="figure-body">
+<img class="figure-img" id="walk-img" src="walk/frame-00.png" alt="Satoru Gojo walking">
+</div>
+<div class="figure-platform"></div>
+</div>
+</div>
+</div>
+</div>
+
 <div id="scroll-hud">
 <a href="#origin"><span>Origin</span><span class="dash"></span><span class="idx">01</span></a>
-<a href="#skills"><span>Techniques</span><span class="dash"></span><span class="idx">02</span></a>
-<a href="#people"><span>People</span><span class="dash"></span><span class="idx">03</span></a>
-<a href="#power"><span>Power</span><span class="dash"></span><span class="idx">04</span></a>
-<a href="#vs"><span>Analysis</span><span class="dash"></span><span class="idx">05</span></a>
+<a href="#timeline"><span>Timeline</span><span class="dash"></span><span class="idx">02</span></a>
+<a href="#skills"><span>Techniques</span><span class="dash"></span><span class="idx">03</span></a>
+<a href="#people"><span>People</span><span class="dash"></span><span class="idx">04</span></a>
+<a href="#power"><span>Power</span><span class="dash"></span><span class="idx">05</span></a>
+<a href="#matchups"><span>Matchups</span><span class="dash"></span><span class="idx">06</span></a>
+<a href="#vs"><span>Analysis</span><span class="dash"></span><span class="idx">07</span></a>
+<a href="#quotes"><span>Quotes</span><span class="dash"></span><span class="idx">08</span></a>
 </div>
 
 <div id="cursed-energy-hud">
@@ -42,10 +81,13 @@
 <div class="logo"><span class="bracket">//</span>GOJO<span> SATORU</span></div>
 <ul>
 <li><a href="#origin">Origin</a></li>
+<li><a href="#timeline">Timeline</a></li>
 <li><a href="#skills">Skills</a></li>
 <li><a href="#people">People</a></li>
 <li><a href="#power">Power</a></li>
+<li><a href="#matchups">Matchups</a></li>
 <li><a href="#vs">Pros &amp; Cons</a></li>
+<li><a href="#quotes">Quotes</a></li>
 </ul>
 </nav>
 
@@ -60,6 +102,11 @@
 </div>
 <div class="hero-scroll"><span>Scroll to Descend</span><div class="line"></div></div>
 </section>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+<span>Throughout Heaven and Earth ◆</span><span>五条悟 ◆</span><span>I ALONE AM THE HONORED ONE ◆</span><span>無量空処 ◆</span><span>STAND PROUD ◆</span><span>YOU ARE STRONG ◆</span><span>六眼 ◆</span><span>INFINITY ◆</span>
+<span>Throughout Heaven and Earth ◆</span><span>五条悟 ◆</span><span>I ALONE AM THE HONORED ONE ◆</span><span>無量空処 ◆</span><span>STAND PROUD ◆</span><span>YOU ARE STRONG ◆</span><span>六眼 ◆</span><span>INFINITY ◆</span>
+</div></div>
 
 <section class="section" id="origin">
 <div class="section-head"><span class="section-idx reveal">01</span><span class="section-label reveal">// Background</span></div>
@@ -94,49 +141,111 @@
 </div>
 </section>
 
+<section class="section" id="timeline">
+<div class="section-head"><span class="section-idx reveal">02</span><span class="section-label reveal">// Chronology</span></div>
+<h2 class="section-title reveal">Path of the <span class="highlight">Strongest</span></h2>
+<div class="section-divider reveal"></div>
+<div class="timeline">
+<div class="tl-item tl-l reveal">
+<div class="tl-node"></div>
+<div class="tl-card hud"><div class="holo"></div>
+<div class="tl-date">1989.12.07</div>
+<h3>Born Honored</h3>
+<p>Born into the Gojo clan holding both the Limitless and the Six Eyes — the first in four hundred years. Jujutsu society had waited four centuries for him; it just didn't know it yet.</p>
+<span class="tl-tag">Origin</span>
+</div>
+</div>
+<div class="tl-item tl-r reveal">
+<div class="tl-node"></div>
+<div class="tl-card hud"><div class="holo"></div>
+<div class="tl-date">2006</div>
+<h3>Hidden Inventory</h3>
+<p>Stabbed by the Sorcerer Killer Toji Fushiguro and left for dead — then rebuilt himself with Reverse Cursed Technique mid-fight. He walked away undefeated and let the world know it: <em>"Throughout Heaven and Earth, I alone am the honored one."</em></p>
+<span class="tl-tag">Awakening</span>
+</div>
+</div>
+<div class="tl-item tl-l reveal">
+<div class="tl-node"></div>
+<div class="tl-card hud"><div class="holo"></div>
+<div class="tl-date">2006</div>
+<h3>The Split</h3>
+<p>Suguru Geto's defection ended the strongest duo in history. Gojo buried his best friend, stopped chasing the title of strongest for its own sake, and turned to the only thing that still made sense — teaching.</p>
+<span class="tl-tag">Tragedy</span>
+</div>
+</div>
+<div class="tl-item tl-r reveal">
+<div class="tl-node"></div>
+<div class="tl-card hud"><div class="holo"></div>
+<div class="tl-date">2017</div>
+<h3>The Teacher</h3>
+<p>Yuji Itadori, Megumi Fushiguro, Nobara Kugisaki — he collects prodigies like cursed tools. His plan was never to stay the strongest forever; it was to build a generation that wouldn't need him.</p>
+<span class="tl-tag">Mentor</span>
+</div>
+</div>
+<div class="tl-item tl-l reveal">
+<div class="tl-node"></div>
+<div class="tl-card hud"><div class="holo"></div>
+<div class="tl-date">2018.10</div>
+<h3>Shibuya Incident</h3>
+<p>0.2 seconds of Unlimited Void emptied a subway station — then Kenjaku's scheming closed the Prison Realm around the strongest sorcerer alive. Outplayed on a thousand-year-old board.</p>
+<span class="tl-tag">Sealed</span>
+</div>
+</div>
+<div class="tl-item tl-r reveal">
+<div class="tl-node"></div>
+<div class="tl-card hud"><div class="holo"></div>
+<div class="tl-date">2018 — Finale</div>
+<h3>Unsealed &amp; Shinjuku</h3>
+<p>Freed by his students, he marched straight into the showdown with Ryomen Sukuna — winning every domain clash and dragging the King of Curses to the edge before the era's final cut. The strongest fell standing.</p>
+<span class="tl-tag">Last Stand</span>
+</div>
+</div>
+</div>
+</section>
+
 <section class="section" id="skills">
-<div class="section-head"><span class="section-idx reveal">02</span><span class="section-label reveal">// Capabilities</span></div>
+<div class="section-head"><span class="section-idx reveal">03</span><span class="section-label reveal">// Capabilities</span></div>
 <h2 class="section-title reveal">Cursed <span class="highlight">Techniques</span></h2>
 <div class="section-divider reveal"></div>
 <div class="skills-grid">
-<div class="skill-card hud reveal"><div class="holo"></div><span class="skill-icon">♾️</span><h3>Limitless</h3><div class="jp">無下限呪術</div><p>Gojo's innate technique that manipulates space at the atomic level. By controlling the space between himself and anything else, he creates an infinite gap that can never be crossed — the foundation of all his techniques.</p><span class="tag">Innate Technique</span></div>
-<div class="skill-card hud reveal"><div class="holo"></div><span class="skill-icon">🔵</span><h3>Lapse: Blue</h3><div class="jp">蒼</div><p>Creates a point of immense attraction, pulling everything toward it with irresistible force. Objects and people are compressed into a singularity. Reversed, it becomes repulsive — its applications are virtually limitless.</p><span class="tag">Attraction</span></div>
-<div class="skill-card hud reveal"><div class="holo"></div><span class="skill-icon">🔴</span><h3>Reversal: Red</h3><div class="jp">赫</div><p>The reverse of Blue — instead of attracting, it repels with explosive force. By reversing the flow of cursed energy, Gojo creates a burst of repulsion powerful enough to blast away anything in its path.</p><span class="tag">Repulsion</span></div>
-<div class="skill-card hud reveal"><div class="holo"></div><span class="skill-icon">🟣</span><h3>Hollow Purple</h3><div class="jp">茈</div><p>The imaginary technique — combining Blue and Red into a mass of pure imaginary space that erases everything it touches from existence. So powerful that even Gojo uses it sparingly.</p><span class="tag">Erasure</span></div>
-<div class="skill-card hud reveal"><div class="holo"></div><span class="skill-icon">🛡️</span><h3>Infinity</h3><div class="jp">無限</div><p>Gojo's primary defense — an infinite space between himself and any incoming attack. Objects slow infinitely before reaching him, making him virtually untouchable. He alone chooses what passes through.</p><span class="tag">Defense</span></div>
-<div class="skill-card hud reveal"><div class="holo"></div><span class="skill-icon">🌀</span><h3>Unlimited Void</h3><div class="jp">無量空処</div><p>His Domain Expansion — considered the most refined in existence. Targets are forced to process infinite information in an instant, paralyzing them completely. Lasts 0.2 seconds in battle yet remains devastatingly effective.</p><span class="tag">Domain Expansion</span></div>
-<div class="skill-card hud reveal"><div class="holo"></div><span class="skill-icon">👁️</span><h3>Six Eyes</h3><div class="jp">六眼</div><p>A rare inherited trait granting extraordinary visual perception. Gojo sees cursed energy in perfect detail, analyzes any technique instantly, and fights with near-zero energy consumption — granting virtually unlimited stamina.</p><span class="tag">Inherited Trait</span></div>
-<div class="skill-card hud reveal"><div class="holo"></div><span class="skill-icon">💚</span><h3>Reverse Cursed Technique</h3><div class="jp">反転術式</div><p>By reversing the flow of cursed energy, Gojo heals his own injuries and even regenerates lost limbs. Learned after his near-death encounter with Toji Fushiguro, now mastered to an extraordinary degree.</p><span class="tag">Healing</span></div>
+<div class="skill-card hud reveal" data-extra="Only those he permits may touch him — the privilege is granted, never taken."><div class="holo"></div><span class="skill-icon">♾️</span><h3>Limitless</h3><div class="jp">無下限呪術</div><p>Gojo's innate technique that manipulates space at the atomic level. By controlling the space between himself and anything else, he creates an infinite gap that can never be crossed — the foundation of all his techniques.</p><span class="tag">Innate Technique</span></div>
+<div class="skill-card hud reveal" data-extra="From battlefield-wide attraction to a point-blank vortex — nothing caught in its pull ever gets a second chance."><div class="holo"></div><span class="skill-icon">🔵</span><h3>Lapse: Blue</h3><div class="jp">蒼</div><p>Creates a point of immense attraction, pulling everything toward it with irresistible force. Objects and people are compressed into a singularity. Reversed, it becomes repulsive — its applications are virtually limitless.</p><span class="tag">Attraction</span></div>
+<div class="skill-card hud reveal" data-extra="One decisive burst can clear a city block — and whatever it launches isn't coming back."><div class="holo"></div><span class="skill-icon">🔴</span><h3>Reversal: Red</h3><div class="jp">赫</div><p>The reverse of Blue — instead of attracting, it repels with explosive force. By reversing the flow of cursed energy, Gojo creates a burst of repulsion powerful enough to blast away anything in its path.</p><span class="tag">Repulsion</span></div>
+<div class="skill-card hud reveal" data-extra="Blue plus Red, fused into imaginary mass. What it touches isn't destroyed — it's erased."><div class="holo"></div><span class="skill-icon">🟣</span><h3>Hollow Purple</h3><div class="jp">茈</div><p>The imaginary technique — combining Blue and Red into a mass of pure imaginary space that erases everything it touches from existence. So powerful that even Gojo uses it sparingly.</p><span class="tag">Erasure</span></div>
+<div class="skill-card hud reveal" data-extra="Automatic and exact: Infinity sorts incoming objects by shape and speed, then lets only what he chooses through."><div class="holo"></div><span class="skill-icon">🛡️</span><h3>Infinity</h3><div class="jp">無限</div><p>Gojo's primary defense — an infinite space between himself and any incoming attack. Objects slow infinitely before reaching him, making him virtually untouchable. He alone chooses what passes through.</p><span class="tag">Defense</span></div>
+<div class="skill-card hud reveal" data-extra="In Shibuya, 0.2 seconds of contact incapacitated thousands — a fraction of a second was more than enough."><div class="holo"></div><span class="skill-icon">🌀</span><h3>Unlimited Void</h3><div class="jp">無量空処</div><p>His Domain Expansion — considered the most refined in existence. Targets are forced to process infinite information in an instant, paralyzing them completely. Lasts 0.2 seconds in battle yet remains devastatingly effective.</p><span class="tag">Domain Expansion</span></div>
+<div class="skill-card hud reveal" data-extra="They cut his cursed energy cost to nearly nothing — even after a Domain clash, he's barely drained."><div class="holo"></div><span class="skill-icon">👁️</span><h3>Six Eyes</h3><div class="jp">六眼</div><p>A rare inherited trait granting extraordinary visual perception. Gojo sees cursed energy in perfect detail, analyzes any technique instantly, and fights with near-zero energy consumption — granting virtually unlimited stamina.</p><span class="tag">Inherited Trait</span></div>
+<div class="skill-card hud reveal" data-extra="Dying once to Toji taught him to rebuild his own body — the reason he can keep fighting after any wound."><div class="holo"></div><span class="skill-icon">💚</span><h3>Reverse Cursed Technique</h3><div class="jp">反転術式</div><p>By reversing the flow of cursed energy, Gojo heals his own injuries and even regenerates lost limbs. Learned after his near-death encounter with Toji Fushiguro, now mastered to an extraordinary degree.</p><span class="tag">Healing</span></div>
 </div>
 </section>
 
 <section class="section" id="people">
-<div class="section-head"><span class="section-idx reveal">03</span><span class="section-label reveal">// Network</span></div>
+<div class="section-head"><span class="section-idx reveal">04</span><span class="section-label reveal">// Network</span></div>
 <h2 class="section-title reveal">Teammates &amp; <span class="highlight">Students</span></h2>
 <div class="section-divider reveal"></div>
-<h3 class="subsection-title reveal"><span class="idx">03.1</span>Teammates</h3>
+<h3 class="subsection-title reveal"><span class="idx">04.1</span>Teammates</h3>
 <div class="people-grid" style="margin-bottom:64px">
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/6/61/Suguru_Geto.png/revision/latest/scale-to-width-down/400" alt="Suguru Geto" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Suguru Geto</h4><div class="role">Former Best Friend</div><p>Once Gojo's closest friend and fellow Special Grade. His defection to become a curse user was the defining trauma that shaped who Gojo became.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/e/e1/Kento_Nanami.png/revision/latest/scale-to-width-down/400" alt="Kento Nanami" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Kento Nanami</h4><div class="role">Former Underclassman</div><p>A serious, duty-bound sorcerer who contrasts Gojo's playfulness. Both share the same goal of protecting the next generation.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/d/d9/Utahime_Iori.png/revision/latest/scale-to-width-down/400" alt="Iori Utahime" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Iori Utahime</h4><div class="role">Support Sorcerer</div><p>A Semi-Grade 1 sorcerer who uses her cursed technique to buff allies' energy. A trusted colleague and friend from their student days.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/8/82/Shoko_Ieiri.png/revision/latest/scale-to-width-down/400" alt="Shoko Ieiri" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Shoko Ieiri</h4><div class="role">School Doctor</div><p>A classmate from Gojo's student days who became the school doctor. One of the few people Gojo genuinely trusts and confides in.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/8/8e/Mei_Mei.png/revision/latest/scale-to-width-down/400" alt="Mei Mei" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Mei Mei</h4><div class="role">Grade 1 Sorcerer</div><p>An independent sorcerer who works only for money. Despite her mercenary nature, she's a reliable ally with enormous cursed energy reserves.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/9/9a/Masamichi_Yaga.png/revision/latest/scale-to-width-down/400" alt="Masamichi Yaga" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Masamichi Yaga</h4><div class="role">Principal</div><p>The principal of Tokyo Jujutsu High and creator of Panda. A mentor figure who has guided Gojo since his student days.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/geto.jpeg" alt="Suguru Geto" loading="lazy" style="object-position:50% 42%;object-view-box:inset(30% 35% 40% 35%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Suguru Geto</h4><div class="role">Former Best Friend</div><p>Once Gojo's closest friend and fellow Special Grade. His defection to become a curse user was the defining trauma that shaped who Gojo became.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/nanami.jpg" alt="Kento Nanami" loading="lazy" style="object-position:42% 28%;object-view-box:inset(15% 43% 50% 27%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Kento Nanami</h4><div class="role">Former Underclassman</div><p>A serious, duty-bound sorcerer who contrasts Gojo's playfulness. Both share the same goal of protecting the next generation.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/utahime.jpg" alt="Iori Utahime" loading="lazy" style="object-position:60% 35%;object-view-box:inset(8% 12% 20% 16%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Iori Utahime</h4><div class="role">Support Sorcerer</div><p>A Semi-Grade 1 sorcerer who uses her cursed technique to buff allies' energy. A trusted colleague and friend from their student days.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/shoko.jpg" alt="Shoko Ieiri" loading="lazy" style="object-position:55% 40%;object-view-box:inset(8% 8% 14% 8%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Shoko Ieiri</h4><div class="role">School Doctor</div><p>A classmate from Gojo's student days who became the school doctor. One of the few people Gojo genuinely trusts and confides in.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/mei.jpg" alt="Mei Mei" loading="lazy" style="object-position:52% 30%;object-view-box:inset(10% 28% 38% 32%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Mei Mei</h4><div class="role">Grade 1 Sorcerer</div><p>An independent sorcerer who works only for money. Despite her mercenary nature, she's a reliable ally with enormous cursed energy reserves.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/yaga.jpg" alt="Masamichi Yaga" loading="lazy" style="object-position:50% 35%;object-view-box:inset(15% 25% 42% 25%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Masamichi Yaga</h4><div class="role">Principal</div><p>The principal of Tokyo Jujutsu High and creator of Panda. A mentor figure who has guided Gojo since his student days.</p></div>
 </div>
-<h3 class="subsection-title reveal"><span class="idx">03.2</span>Students</h3>
+<h3 class="subsection-title reveal"><span class="idx">04.2</span>Students</h3>
 <div class="people-grid">
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/2/27/Yuji_Itadori.png/revision/latest/scale-to-width-down/400" alt="Yuji Itadori" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Yuji Itadori</h4><div class="role">1st Year — Vessel of Sukuna</div><p>Gojo sees in Yuji the potential for a new kind of sorcerer — powerful but uncorrupted. He personally guaranteed Yuji's safety from execution.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/0/08/Megumi_Fushiguro.png/revision/latest/scale-to-width-down/400" alt="Megumi Fushiguro" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Megumi Fushiguro</h4><div class="role">1st Year — Ten Shadows</div><p>Gojo views Megumi as the future of the Ten Shadows legacy. His patronage is part of a long-term plan to reform jujutsu society.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/7/7a/Nobara_Kugisaki.png/revision/latest/scale-to-width-down/400" alt="Nobara Kugisaki" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Nobara Kugisaki</h4><div class="role">1st Year — Straw Doll</div><p>A determined young woman who refuses to let anyone decide her fate. Gojo respects her independence and fighting spirit.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/2/26/Yuta_Okkotsu.png/revision/latest/scale-to-width-down/400" alt="Yuta Okkotsu" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Yuta Okkotsu</h4><div class="role">2nd Year — Special Grade</div><p>Gojo's first student after becoming a teacher. Trained under his direct tutelage, Yuta became one of four registered Special Grade sorcerers.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/3/30/Maki_Zenin.png/revision/latest/scale-to-width-down/400" alt="Maki Zenin" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Maki Zenin</h4><div class="role">2nd Year — Heavenly Restriction</div><p>Born without cursed energy but with extraordinary physical ability. Gojo shields her from the corrupt Zenin family's influence.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/0/00/Panda.png/revision/latest/scale-to-width-down/400" alt="Panda" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Panda</h4><div class="role">2nd Year — Cursed Corpse</div><p>An Abrupt Mutated Cursed Corpse created by Principal Yaga. A cooperative and honorable fighter who would gladly aid Gojo.</p></div>
-<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="https://static.wikia.nocookie.net/jujutsu-kaisen/images/c/cb/Toge_Inumaki_(Anime_2).png/revision/latest/scale-to-width-down/400" alt="Toge Inumaki" loading="lazy"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Toge Inumaki</h4><div class="role">2nd Year — Cursed Speech</div><p>A descendant of the Inumaki clan whose words carry cursed power. Rarely seen with Gojo, but cooperative and friendly.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/itadori.jpg" alt="Yuji Itadori" loading="lazy" style="object-position:50% 32%;object-view-box:inset(12% 27% 43% 28%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Yuji Itadori</h4><div class="role">1st Year — Vessel of Sukuna</div><p>Gojo sees in Yuji the potential for a new kind of sorcerer — powerful but uncorrupted. He personally guaranteed Yuji's safety from execution.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/megumi.jpg" alt="Megumi Fushiguro" loading="lazy" style="object-position:40% 22%;object-view-box:inset(13% 45% 37% 20%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Megumi Fushiguro</h4><div class="role">1st Year — Ten Shadows</div><p>Gojo views Megumi as the future of the Ten Shadows legacy. His patronage is part of a long-term plan to reform jujutsu society.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/nobara.jpg" alt="Nobara Kugisaki" loading="lazy" style="object-position:40% 35%;object-view-box:inset(15% 30% 35% 15%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Nobara Kugisaki</h4><div class="role">1st Year — Straw Doll</div><p>A determined young woman who refuses to let anyone decide her fate. Gojo respects her independence and fighting spirit.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/yuta.jpg" alt="Yuta Okkotsu" loading="lazy" style="object-position:36% 32%;object-view-box:inset(10% 42% 40% 8%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Yuta Okkotsu</h4><div class="role">2nd Year — Special Grade</div><p>Gojo's first student after becoming a teacher. Trained under his direct tutelage, Yuta became one of four registered Special Grade sorcerers.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/maki.jpeg" alt="Maki Zenin" loading="lazy" style="object-position:52% 30%;object-view-box:inset(15% 28% 35% 32%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Maki Zenin</h4><div class="role">2nd Year — Heavenly Restriction</div><p>Born without cursed energy but with extraordinary physical ability. Gojo shields her from the corrupt Zenin family's influence.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/panda.jpg" alt="Panda" loading="lazy" style="object-position:50% 38%;object-view-box:inset(5% 15% 25% 15%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Panda</h4><div class="role">2nd Year — Cursed Corpse</div><p>An Abrupt Mutated Cursed Corpse created by Principal Yaga. A cooperative and honorable fighter who would gladly aid Gojo.</p></div>
+<div class="person-card hud reveal"><div class="holo"></div><div class="person-img"><img src="img/inumaki.jpg" alt="Toge Inumaki" loading="lazy" style="object-position:58% 32%;object-view-box:inset(10% 17% 40% 33%)"><div class="img-glow"></div><div class="img-scan"></div></div><h4>Toge Inumaki</h4><div class="role">2nd Year — Cursed Speech</div><p>A descendant of the Inumaki clan whose words carry cursed power. Rarely seen with Gojo, but cooperative and friendly.</p></div>
 </div>
 </section>
 
 <section class="section" id="power">
-<div class="section-head"><span class="section-idx reveal">04</span><span class="section-label reveal">// Metrics</span></div>
+<div class="section-head"><span class="section-idx reveal">05</span><span class="section-label reveal">// Metrics</span></div>
 <h2 class="section-title reveal">Power <span class="highlight">Level</span></h2>
 <div class="section-divider reveal"></div>
 <div class="power-section hud reveal">
@@ -152,8 +261,64 @@
 </div>
 </section>
 
+<section class="section" id="matchups">
+<div class="section-head"><span class="section-idx reveal">06</span><span class="section-label reveal">// Head-to-Head</span></div>
+<h2 class="section-title reveal">The <span class="highlight">Matchups</span></h2>
+<div class="section-divider reveal"></div>
+<div class="matchups-grid">
+<article class="matchup hud reveal">
+<div class="holo"></div>
+<div class="mu-head"><h3>Gojo <span class="vs">VS</span> Sukuna</h3><span class="mu-badge">The Summit</span></div>
+<div class="mu-legend"><span class="g">Gojo</span><span class="r">Sukuna</span></div>
+<div class="mu-stats">
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Cursed Energy</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:99%"></div></div><span class="mu-num">99</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">97</span><div class="mu-track"><div class="mu-fill" style="width:97%"></div></div></div><div class="mu-name">Combat</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:96%"></div></div><span class="mu-num">96</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Technique</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:98%"></div></div><span class="mu-num">98</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Domain</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:96%"></div></div><span class="mu-num">96</span></div></div>
+</div>
+<p class="mu-verdict"><strong>Verdict // fell standing</strong>Gojo swept every domain exchange and made the King of Curses borrow someone else's adaptation to survive. The strongest fell — but only after dragging divinity to the very edge.</p>
+</article>
+<article class="matchup hud reveal">
+<div class="holo"></div>
+<div class="mu-head"><h3>Gojo <span class="vs">VS</span> Toji</h3><span class="mu-badge win">0 – 1 // Avenged</span></div>
+<div class="mu-legend"><span class="g">Gojo</span><span class="r">Toji</span></div>
+<div class="mu-stats">
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Cursed Energy</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:2%"></div></div><span class="mu-num">0</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">94</span><div class="mu-track"><div class="mu-fill" style="width:94%"></div></div></div><div class="mu-name">Physical</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div><span class="mu-num">100</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">92</span><div class="mu-track"><div class="mu-fill" style="width:92%"></div></div></div><div class="mu-name">Technique</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:88%"></div></div><span class="mu-num">88</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">94</span><div class="mu-track"><div class="mu-fill" style="width:94%"></div></div></div><div class="mu-name">Battle IQ</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:97%"></div></div><span class="mu-num">97</span></div></div>
+</div>
+<p class="mu-verdict"><strong>Verdict // death, then tuition</strong>Round one ended with a blade in his gut and a smile on Toji's face. Round two ended with Toji's head — and Gojo's awakening. The man who killed the strongest became the reason he existed.</p>
+</article>
+<article class="matchup hud reveal">
+<div class="holo"></div>
+<div class="mu-head"><h3>Gojo <span class="vs">VS</span> Geto</h3><span class="mu-badge win">Victory at a cost</span></div>
+<div class="mu-legend"><span class="g">Gojo</span><span class="r">Geto</span></div>
+<div class="mu-stats">
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Cursed Energy</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:92%"></div></div><span class="mu-num">92</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">97</span><div class="mu-track"><div class="mu-fill" style="width:97%"></div></div></div><div class="mu-name">Combat</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:93%"></div></div><span class="mu-num">93</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Technique</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:96%"></div></div><span class="mu-num">96</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Domain</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:4%"></div></div><span class="mu-num">0</span></div></div>
+</div>
+<p class="mu-verdict"><strong>Verdict // won the fight, lost the friend</strong>One strike settled what years of friendship couldn't. He ended it in seconds and mourned it for the rest of his life — the only battle he never recovered from.</p>
+</article>
+<article class="matchup hud reveal">
+<div class="holo"></div>
+<div class="mu-head"><h3>Gojo <span class="vs">VS</span> Kenjaku</h3><span class="mu-badge">Outplayed, never overpowered</span></div>
+<div class="mu-legend"><span class="g">Gojo</span><span class="r">Kenjaku</span></div>
+<div class="mu-stats">
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Cursed Energy</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:95%"></div></div><span class="mu-num">95</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">97</span><div class="mu-track"><div class="mu-fill" style="width:97%"></div></div></div><div class="mu-name">Combat</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:88%"></div></div><span class="mu-num">88</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">100</span><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div></div><div class="mu-name">Technique</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:97%"></div></div><span class="mu-num">97</span></div></div>
+<div class="mu-stat"><div class="mu-side mu-gojo"><span class="mu-num">92</span><div class="mu-track"><div class="mu-fill" style="width:92%"></div></div></div><div class="mu-name">Battle IQ</div><div class="mu-side mu-rival"><div class="mu-track"><div class="mu-fill" style="width:100%"></div></div><span class="mu-num">100</span></div></div>
+</div>
+<p class="mu-verdict"><strong>Verdict // the long game</strong>Never beaten in a fair exchange — Kenjaku needed a thousand years of plans and the Prison Realm to close the gap. Even boxed, Gojo came back. You don't outlast the strongest; you only postpone him.</p>
+</article>
+</div>
+</section>
+
 <section class="section" id="vs">
-<div class="section-head"><span class="section-idx reveal">05</span><span class="section-label reveal">// Analysis</span></div>
+<div class="section-head"><span class="section-idx reveal">07</span><span class="section-label reveal">// Analysis</span></div>
 <h2 class="section-title reveal">Advantages &amp; <span class="highlight">Disadvantages</span></h2>
 <div class="section-divider reveal"></div>
 <div class="vs-grid">
@@ -180,10 +345,69 @@
 </div>
 </section>
 
+<section class="section" id="quotes">
+<div class="section-head"><span class="section-idx reveal">08</span><span class="section-label reveal">// Words</span></div>
+<h2 class="section-title reveal">The Quote <span class="highlight">Vault</span></h2>
+<div class="section-divider reveal"></div>
+<span class="vault-hint reveal">// CLICK ANY CARD — THE LINE IS YOURS. GO SPAM HIS LINES.</span>
+<div class="quotes-grid">
+<div class="quote-card hud reveal" role="button" tabindex="0" aria-label="Copy quote">
+<div class="holo"></div>
+<span class="q-mark" aria-hidden="true">&ldquo;</span>
+<p class="quote-text">Throughout Heaven and Earth, I alone am the honored one.</p>
+<div class="q-meta"><span class="q-src">Hidden Inventory</span><span class="q-copy">// Click to copy</span></div>
+</div>
+<div class="quote-card hud reveal" role="button" tabindex="0" aria-label="Copy quote">
+<div class="holo"></div>
+<span class="q-mark" aria-hidden="true">&ldquo;</span>
+<p class="quote-text">Stand proud, you are strong.</p>
+<div class="q-meta"><span class="q-src">To Jogo</span><span class="q-copy">// Click to copy</span></div>
+</div>
+<div class="quote-card hud reveal" role="button" tabindex="0" aria-label="Copy quote">
+<div class="holo"></div>
+<span class="q-mark" aria-hidden="true">&ldquo;</span>
+<p class="quote-text">Nah, I'd win.</p>
+<div class="q-meta"><span class="q-src">The Strongest's Answer</span><span class="q-copy">// Click to copy</span></div>
+</div>
+<div class="quote-card hud reveal" role="button" tabindex="0" aria-label="Copy quote">
+<div class="holo"></div>
+<span class="q-mark" aria-hidden="true">&ldquo;</span>
+<p class="quote-text">If you die, I'll kill you.</p>
+<div class="q-meta"><span class="q-src">To Yuji</span><span class="q-copy">// Click to copy</span></div>
+</div>
+<div class="quote-card hud reveal" role="button" tabindex="0" aria-label="Copy quote">
+<div class="holo"></div>
+<span class="q-mark" aria-hidden="true">&ldquo;</span>
+<p class="quote-text">Are you the strongest because you're Gojo Satoru, or are you Gojo Satoru because you're the strongest?</p>
+<div class="q-meta"><span class="q-src">The Defining Question</span><span class="q-copy">// Click to copy</span></div>
+</div>
+<div class="quote-card jp hud reveal" role="button" tabindex="0" aria-label="Copy quote">
+<div class="holo"></div>
+<p class="quote-text" data-copy="天上天下唯我独尊 — In all of heaven and earth, I alone am exalted.">天上天下唯我独尊</p>
+<div class="q-sub">TENJŌ TENKA YUI GA DOKUSON — in all of heaven and earth, I alone am exalted</div>
+<div class="q-meta"><span class="q-src">The Buddhist Origin</span><span class="q-copy">// Click to copy</span></div>
+</div>
+</div>
+</section>
+
 <footer>
 <div class="footer-jp">五条悟</div>
+<p class="fan-badge">// MADE BY AN EXTREME GOJO FAN ✦ STAND PROUD, YOU ARE STRONG ✦</p>
 <p>SATORU GOJO — THE HONORED ONE // FAN-MADE TRIBUTE SITE</p>
 </footer>
+
+<button id="domain-btn" title="Press D">領域展開 <span>DOMAIN</span></button>
+<button id="to-top" aria-label="Back to top">↑</button>
+<div id="domain-overlay"><video class="domain-gif" src="domain.mp4" poster="poster.jpg" muted playsinline preload="none"></video><div class="domain-inner"><div class="domain-kanji">無量空処</div><div class="domain-sub">// UNLIMITED VOID //</div></div></div>
+<div id="technique-flash"></div>
+<div id="lightbox">
+<div class="lb-backdrop"></div>
+<figure class="lb-card hud">
+<button id="lb-close" aria-label="Close">✕</button>
+<img id="lb-img" src="" alt="">
+<figcaption><h3 id="lb-name"></h3><div class="lb-role" id="lb-role"></div><p id="lb-desc"></p></figcaption>
+</figure>
+</div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

@@ -1,7 +1,33 @@
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const loaderEl = document.getElementById('loader');
-function hideLoader() { if (loaderEl) loaderEl.classList.add('done'); }
-setTimeout(hideLoader, 4200);
+let loaderHidden = false;
+function hideLoader() {
+if (loaderHidden) return;
+loaderHidden = true;
+try { sessionStorage.setItem('gojo-seen', '1'); } catch (e) {}
+if (loaderEl) {
+const lv = loaderEl.querySelector('video');
+if (lv) { try { lv.pause(); } catch (e) {} }
+loaderEl.classList.add('done');
+}
+}
+let seenThisSession = false;
+try { seenThisSession = !!sessionStorage.getItem('gojo-seen'); } catch (e) {}
+setTimeout(hideLoader, (REDUCED || seenThisSession) ? 300 : 2000);
 window.addEventListener('error', hideLoader);
+
+// Reduced motion: freeze every scroll-driven meter at its final value
+if (REDUCED) {
+document.querySelectorAll('.power-bar').forEach((bar) => {
+const fill = bar.querySelector('.bar-fill');
+const val = bar.querySelector('.bar-value');
+if (fill && fill.dataset.width) fill.style.width = fill.dataset.width + '%';
+if (val && val.dataset.target) val.textContent = val.dataset.target;
+});
+const ceF = document.getElementById('ce-fill'); if (ceF) ceF.style.width = '98%';
+const ceT = document.getElementById('ce-text'); if (ceT) ceT.textContent = '98%';
+const lf = document.querySelector('#loader .loader-fill'); if (lf) lf.style.width = '100%';
+}
 
 try {
 if (typeof THREE === 'undefined') throw new Error('THREE failed to load');
@@ -51,123 +77,7 @@ lights.fill.position.set(0, -14, 20);
 scene.add(lights.fill);
 scene.add(new THREE.AmbientLight(0x223344, 0.6));
 
-const gojoGroup = new THREE.Group();
-gojoGroup.position.set(0, -2, -16);
-scene.add(gojoGroup);
-
-const skinMat = new THREE.MeshStandardMaterial({ color: 0xf2e6dc, roughness: 0.35, metalness: 0.15 });
-const hairMat = new THREE.MeshStandardMaterial({ color: 0xf5f8ff, roughness: 0.4, metalness: 0.25, emissive: 0x0a2a44, emissiveIntensity: 0.3 });
-const suitMat = new THREE.MeshStandardMaterial({ color: 0x0a0e14, roughness: 0.55, metalness: 0.45 });
-const tieMat = new THREE.MeshStandardMaterial({ color: 0x111820, roughness: 0.5, metalness: 0.3 });
-const glowMat = new THREE.MeshBasicMaterial({ color: 0x00d4ff, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending });
-
-function limbMat(parent, r, len, mat) {
-const g = new THREE.Group();
-const seg = Math.max(8, Math.round(r * 40));
-const cyl = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, seg), mat);
-const capA = new THREE.Mesh(new THREE.SphereGeometry(r, seg, seg), mat);
-capA.position.y = len / 2;
-const capB = new THREE.Mesh(new THREE.SphereGeometry(r, seg, seg), mat);
-capB.position.y = -len / 2;
-g.add(cyl, capA, capB);
-parent.add(g);
-return g;
-}
-
-const head = new THREE.Mesh(new THREE.SphereGeometry(1.55, 48, 48), skinMat);
-head.position.y = 8.4;
-head.scale.set(1, 1.14, 1.02);
-gojoGroup.add(head);
-
-const hair = new THREE.Group();
-const hairMat2 = hairMat;
-const hairTop = new THREE.Mesh(new THREE.SphereGeometry(1.62, 40, 40, 0, Math.PI * 2, 0, Math.PI * 0.55), hairMat2);
-hairTop.position.y = 8.5;
-hairTop.scale.set(1, 1.05, 1.05);
-hair.add(hairTop);
-for (let i = 0; i < 14; i++) {
-const puff = new THREE.Mesh(new THREE.SphereGeometry(0.38 + Math.random() * 0.3, 20, 20), hairMat2);
-const a = Math.random() * Math.PI * 2;
-const r = 0.9 + Math.random() * 0.55;
-puff.position.set(Math.cos(a) * r, 9.1 + Math.random() * 0.55, Math.sin(a) * r);
-hair.add(puff);
-}
-for (let i = 0; i < 5; i++) {
-const bang = new THREE.Mesh(new THREE.ConeGeometry(0.42, 1.1, 16), hairMat2);
-const a = -0.9 + i * 0.45;
-bang.position.set(Math.sin(a) * 0.85, 8.4 - Math.abs(i - 2) * 0.25, Math.cos(a) * 1.2);
-bang.rotation.x = -0.6;
-bang.rotation.z = a * 0.4;
-hair.add(bang);
-}
-gojoGroup.add(hair);
-
-const blindfold = new THREE.Mesh(new THREE.BoxGeometry(2.72, 0.78, 0.42), suitMat);
-blindfold.position.set(0, 8.55, 1.24);
-gojoGroup.add(blindfold);
-const blindfoldTrim = new THREE.Mesh(new THREE.BoxGeometry(2.78, 0.1, 0.5), new THREE.MeshStandardMaterial({ color: 0x1a2430, roughness: 0.8 }));
-blindfoldTrim.position.set(0, 8.55, 1.26);
-gojoGroup.add(blindfoldTrim);
-
-const eyeGlowL = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 14), glowMat);
-eyeGlowL.position.set(-0.55, 8.55, 1.4);
-gojoGroup.add(eyeGlowL);
-const eyeGlowR = new THREE.Mesh(new THREE.SphereGeometry(0.2, 14, 14), glowMat);
-eyeGlowR.position.set(0.55, 8.55, 1.4);
-gojoGroup.add(eyeGlowR);
-
-const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.52, 0.7, 24), skinMat);
-neck.position.y = 7.1;
-gojoGroup.add(neck);
-
-const torso = new THREE.Mesh(new THREE.CylinderGeometry(1.62, 1.85, 2.6, 40), suitMat);
-torso.position.y = 4.4;
-gojoGroup.add(torso);
-const shoulderToward = new THREE.Mesh(new THREE.SphereGeometry(1.55, 32, 24), suitMat);
-shoulderToward.position.y = 5.7;
-shoulderToward.scale.set(1.15, 0.75, 0.85);
-gojoGroup.add(shoulderToward);
-
-const shirt = new THREE.Mesh(new THREE.BoxGeometry(1.35, 2.9, 0.8), tieMat);
-shirt.position.set(0, 4.4, 1.45);
-gojoGroup.add(shirt);
-const tie = new THREE.Mesh(new THREE.BoxGeometry(0.3, 1.9, 0.3), new THREE.MeshStandardMaterial({ color: 0x0d1117, roughness: 0.6 }));
-tie.position.set(0, 3.3, 1.85);
-gojoGroup.add(tie);
-const collarL = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.9, 0.15), new THREE.MeshStandardMaterial({ color: 0x0d1117, roughness: 0.5 }));
-collarL.position.set(-0.62, 5.85, 1.62);
-collarL.rotation.z = 0.45;
-gojoGroup.add(collarL);
-const collarR = collarL.clone();
-collarR.position.x = 0.62;
-collarR.rotation.z = -0.45;
-gojoGroup.add(collarR);
-
-const armL = limbMat(gojoGroup, 0.4, 2.3, suitMat);
-armL.position.set(-2.1, 4.3, 0);
-armL.rotation.z = 0.12;
-const armR = limbMat(gojoGroup, 0.4, 2.3, suitMat);
-armR.position.set(2.1, 4.3, 0);
-armR.rotation.z = -0.12;
-const handL = new THREE.Mesh(new THREE.SphereGeometry(0.38, 18, 18), skinMat);
-handL.position.set(-2.32, 2.9, 0);
-gojoGroup.add(handL);
-const handR = new THREE.Mesh(new THREE.SphereGeometry(0.38, 18, 18), skinMat);
-handR.position.set(2.32, 2.9, 0);
-gojoGroup.add(handR);
-
-const legL = limbMat(gojoGroup, 0.55, 2.6, suitMat);
-legL.position.set(-0.8, -0.6, 0);
-const legR = limbMat(gojoGroup, 0.55, 2.6, suitMat);
-legR.position.set(0.8, -0.6, 0);
-const shoeL = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.5, 1.5), new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.3, metalness: 0.4 }));
-shoeL.position.set(-0.8, -2.1, 0.25);
-gojoGroup.add(shoeL);
-const shoeR = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.5, 1.5), new THREE.MeshStandardMaterial({ color: 0x0a0d12, roughness: 0.3, metalness: 0.4 }));
-shoeR.position.set(0.8, -2.1, 0.25);
-gojoGroup.add(shoeR);
-
-gojoGroup.scale.setScalar(0.82);
+// 3D Gojo toy removed - replaced by the CSS 3D figure in the hero (#hero-figure)
 
 const skyMat = new THREE.ShaderMaterial({
 transparent: true,
@@ -206,14 +116,14 @@ fragmentShader: `
 varying vec2 vUv; uniform float uTime;
 float lineMask(float v,float w){ return 1.0-smoothstep(w,w+0.012,abs(fract(v)-0.5)); }
 void main(){
-float fade=1.0-sUv.x; 
+float fade=1.0-vUv.x;
 float t=uTime*0.06;
 float lx=lineMask(vUv.x*22.0+t,0.006);
 float lz=lineMask(vUv.y*14.0,0.006);
 float fadeY=smoothstep(0.0,0.35,vUv.y);
 vec3 blue=vec3(0.0,0.8,1.0); vec3 purple=vec3(0.55,0.35,1.0);
-vec3 col=mix(blue,purple,vUv.y)* (lx+lz)*fadeY*0.32;
-gl_FragColor=vec4(col,(lx+lz)*fadeY*0.32);
+vec3 col=mix(blue,purple,vUv.y)* (lx+lz)*fadeY*0.32*fade;
+gl_FragColor=vec4(col,(lx+lz)*fadeY*0.32*fade);
 }`
 });
 const grid = new THREE.Mesh(new THREE.PlaneGeometry(260, 130), gridMat);
@@ -310,7 +220,7 @@ scene.add(eyeGroup);
 
 const gojoOverlay = document.getElementById('gojo-overlay');
 const gojoQuotes = ['五条悟', '無下限呪術', '六眼', '無量空処', '蒼', '赫', '茈', '無限', '最強', '反転術式', '呪力', '領域展開'];
-gojoQuotes.forEach((q, i) => {
+if (!REDUCED) gojoQuotes.forEach((q, i) => {
 const el = document.createElement('div');
 el.className = 'floating-quote';
 el.textContent = q;
@@ -387,7 +297,7 @@ lights.rim.intensity = 1.7 + Math.sin(t * 1.4) * 0.35;
 
 renderer.render(scene, camera);
 }
-animate();
+if (REDUCED) renderer.render(scene, camera); else animate();
 
 window.addEventListener('resize', () => {
 camera.aspect = window.innerWidth / window.innerHeight;
@@ -406,10 +316,11 @@ el.style.opacity = 1;
 el.style.transform = 'none';
 el.style.width = el.classList.contains('hero-line') ? '300px' : '';
 });
-hideLoader();
+// loader stays visible with the GIF for 2s (handled by the global timeout)
 } else {
 gsap.registerPlugin(ScrollTrigger);
 
+if (!REDUCED) {
 const cursor = document.getElementById('cursor');
 const cursorDot = document.getElementById('cursor-dot');
 const cursorTrail = document.getElementById('cursor-trail');
@@ -440,6 +351,7 @@ card.style.transform = `perspective(1000px) rotateX(${rx2}deg) rotateY(${ry2}deg
 });
 card.addEventListener('mouseleave', () => { card.style.transform = ''; });
 });
+}
 
 const titleChars = 'THE HONORED ONE'.split('');
 const titleEl = document.querySelector('.hero-title');
@@ -492,13 +404,14 @@ onUpdate: function () { valEl.textContent = Math.round(this.targets()[0].v); }
 });
 });
 
-const techItems = document.querySelectorAll('.tech-item');
-if (techItems.length) {
+// Skill cards rotation (cycle through techniques)
+const skillCards = document.querySelectorAll('.skill-card');
+if (skillCards.length) {
 let at = 0;
 setInterval(() => {
-techItems[at].classList.remove('active');
-at = (at + 1) % techItems.length;
-techItems[at].classList.add('active');
+skillCards[at].classList.remove('active');
+at = (at + 1) % skillCards.length;
+skillCards[at].classList.add('active');
 }, 3000);
 }
 
@@ -509,7 +422,266 @@ onUpdate: function () { document.getElementById('ce-text').textContent = Math.ro
 });
 
 gsap.to('#loader .loader-fill', {
-width: '100%', duration: 1.5, ease: 'power2.inOut',
+width: '100%', duration: 2, ease: 'power2.inOut',
 onComplete: hideLoader
 });
+
+gsap.from('.figure-img', { opacity: 0, y: 40, duration: 1.4, delay: 0.8, ease: 'power3.out' });
+
+
+
+// Gojo figure travels across the whole page as you scroll
+(() => {
+const travel = document.querySelector('.figure-travel');
+if (!travel || REDUCED) return;
+const isMobile = window.matchMedia('(max-width: 768px)').matches;
+const path = [
+{ x: 0, y: 0, scale: 1, rotation: 0 },
+{ x: isMobile ? '16vw' : '32vw', y: '6vh', scale: 0.8, rotation: 7 },
+{ x: isMobile ? '-16vw' : '-34vw', y: '-4vh', scale: 0.7, rotation: -8 },
+{ x: isMobile ? '14vw' : '30vw', y: '5vh', scale: 0.78, rotation: 6 },
+{ x: isMobile ? '-14vw' : '-30vw', y: '-3vh', scale: 0.68, rotation: -7 },
+{ x: 0, y: '16vh', scale: 0.95, rotation: 0 }
+];
+gsap.to(travel, {
+keyframes: path.map((p) => ({ x: p.x, y: p.y, scale: p.scale, rotation: p.rotation, ease: 'none' })),
+scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1.2 }
+});
+})();
 }
+
+// Gojo figure - mouse responsive 3D tilt + scroll-driven walk cycle
+(() => {
+const figure = document.getElementById('gojo-figure');
+if (!figure || REDUCED) return;
+const stage = figure.querySelector('.figure-stage');
+const floatEl = figure.querySelector('.figure-float');
+const walkImg = figure.querySelector('#walk-img');
+const travelEl = figure.querySelector('.figure-travel');
+const frameSrcs = [];
+for (let i = 0; i < 47; i++) {
+const s = 'walk/frame-' + String(i).padStart(2, '0') + '.png';
+frameSrcs.push(s);
+const pre = new Image();
+pre.src = s;
+}
+let curFrame = -1, flip = 1, lastCenterX = null;
+let tx = 0, ty = 0, cx = 0, cy = 0;
+window.addEventListener('mousemove', (e) => {
+tx = (e.clientX / window.innerWidth - 0.5) * 2;
+ty = (e.clientY / window.innerHeight - 0.5) * 2;
+});
+let lastScroll = window.scrollY, phase = 0, amp = 0;
+(function tilt() {
+requestAnimationFrame(tilt);
+cx += (tx - cx) * 0.06;
+cy += (ty - cy) * 0.06;
+stage.style.setProperty('--ry', (cx * 16).toFixed(2) + 'deg');
+stage.style.setProperty('--rx', (-cy * 12).toFixed(2) + 'deg');
+// Walk cycle: stride advances with scroll distance, eases to a standstill when idle
+const delta = window.scrollY - lastScroll;
+lastScroll = window.scrollY;
+phase += Math.abs(delta) * 0.016;
+const targetAmp = Math.abs(delta) > 0.3 ? 1 : 0;
+amp += (targetAmp - amp) * 0.08;
+const s = Math.sin(phase);
+// Step through the cut-out walking frames as the stride advances
+const idx = amp > 0.04 ? Math.floor(((phase % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2) / (Math.PI * 2) * 47) % 47 : 0;
+if (walkImg && idx !== curFrame) {
+curFrame = idx;
+walkImg.src = frameSrcs[idx];
+}
+// Face the direction of travel
+if (travelEl && walkImg) {
+const rect = travelEl.getBoundingClientRect();
+const centerX = rect.left + rect.width / 2;
+if (lastCenterX !== null && Math.abs(centerX - lastCenterX) > 0.4) {
+const next = centerX > lastCenterX ? 1 : -1;
+if (next !== flip) {
+flip = next;
+walkImg.style.transform = 'scaleX(' + flip + ')';
+}
+}
+lastCenterX = centerX;
+}
+if (floatEl) floatEl.style.transform = 'translateY(' + (-Math.abs(Math.sin(phase)) * 9 * amp).toFixed(2) + 'px) rotateX(' + (-4 * amp).toFixed(2) + 'deg) rotateZ(' + (s * 2 * amp).toFixed(2) + 'deg)';
+})();
+})();
+
+// === EXTREME FAN UPGRADES ===
+(() => {
+// Scroll progress bar + back-to-top visibility
+const bar = document.getElementById('progress-bar');
+const toTop = document.getElementById('to-top');
+window.addEventListener('scroll', () => {
+const max = document.documentElement.scrollHeight - window.innerHeight;
+const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
+if (bar) bar.style.width = pct + '%';
+if (toTop) toTop.classList.toggle('show', window.scrollY > 600);
+}, { passive: true });
+if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Active section highlighting in nav + scroll HUD
+const links = document.querySelectorAll('nav ul a, #scroll-hud a');
+if ('IntersectionObserver' in window && links.length) {
+const map = {};
+links.forEach((a) => { map[a.getAttribute('href')] = map[a.getAttribute('href')] || []; map[a.getAttribute('href')].push(a); });
+const obs = new IntersectionObserver((entries) => {
+entries.forEach((en) => {
+if (en.isIntersecting) {
+links.forEach((a) => a.classList.remove('active'));
+(map['#' + en.target.id] || []).forEach((a) => a.classList.add('active'));
+}
+});
+}, { rootMargin: '-40% 0px -55% 0px' });
+document.querySelectorAll('section[id]').forEach((s) => obs.observe(s));
+}
+
+// Domain Expansion overlay (button or press D)
+const domainBtn = document.getElementById('domain-btn');
+const domainOverlay = document.getElementById('domain-overlay');
+let domainTimer = null;
+function primeDomainVideo() {
+const vid = domainOverlay && domainOverlay.querySelector('.domain-gif');
+if (vid && vid.tagName === 'VIDEO' && vid.readyState === 0) {
+try { vid.load(); } catch (e) {}
+}
+}
+function triggerDomain() {
+if (!domainOverlay) return;
+// Restart the Domain video from the beginning on every activation
+const vid = domainOverlay.querySelector('.domain-gif');
+if (vid && vid.tagName === 'VIDEO') {
+if (vid.readyState === 0) { try { vid.load(); } catch (e) {} }
+try { vid.currentTime = 0; } catch (e) {}
+const p = vid.play();
+if (p && p.catch) p.catch(() => {});
+}
+domainOverlay.classList.add('active');
+clearTimeout(domainTimer);
+// Close when the video actually finishes (fallback in case playback stalls)
+domainTimer = setTimeout(() => closeDomain(), 11000);
+}
+function closeDomain() {
+clearTimeout(domainTimer);
+if (domainOverlay) domainOverlay.classList.remove('active');
+}
+if (domainOverlay) {
+const vid = domainOverlay.querySelector('.domain-gif');
+if (vid && vid.tagName === 'VIDEO') vid.addEventListener('ended', closeDomain);
+}
+// The 3.5 MB Domain video loads on demand: primed on hover/focus of the DOMAIN
+// button, fetched on click/keypress otherwise — never on page load
+if (domainBtn) {
+domainBtn.addEventListener('mouseenter', primeDomainVideo);
+domainBtn.addEventListener('focus', primeDomainVideo);
+domainBtn.addEventListener('click', triggerDomain);
+}
+window.addEventListener('keydown', (e) => {
+if (e.key.toLowerCase() === 'd' && !e.metaKey && !e.ctrlKey) triggerDomain();
+});
+if (domainOverlay) domainOverlay.addEventListener('click', closeDomain);
+
+// Technique click flash (each skill card fires its own color)
+const flash = document.getElementById('technique-flash');
+const techColors = [
+'radial-gradient(ellipse at center, rgba(0,212,255,0.28), transparent 65%)',
+'radial-gradient(ellipse at center, rgba(0,150,255,0.30), transparent 65%)',
+'radial-gradient(ellipse at center, rgba(255,51,85,0.30), transparent 65%)',
+'radial-gradient(ellipse at center, rgba(139,92,246,0.34), transparent 65%)',
+'radial-gradient(ellipse at center, rgba(0,212,255,0.22), transparent 65%)',
+'radial-gradient(ellipse at center, rgba(139,92,246,0.30), transparent 65%)',
+'radial-gradient(ellipse at center, rgba(0,255,220,0.24), transparent 65%)',
+'radial-gradient(ellipse at center, rgba(0,255,157,0.26), transparent 65%)'
+];
+
+// Lightbox shared by person cards (portrait) and skill cards (technique dossier)
+const lightbox = document.getElementById('lightbox');
+const lbCard = lightbox ? lightbox.querySelector('.lb-card') : null;
+const lbImg = document.getElementById('lb-img');
+const lbName = document.getElementById('lb-name');
+const lbRole = document.getElementById('lb-role');
+const lbDesc = document.getElementById('lb-desc');
+function closeLb() { if (lightbox) lightbox.classList.remove('open'); }
+
+document.querySelectorAll('.skill-card').forEach((card, i) => {
+card.addEventListener('click', () => {
+if (flash) {
+flash.style.background = techColors[i % techColors.length];
+flash.classList.remove('show');
+void flash.offsetWidth;
+flash.classList.add('show');
+}
+if (!lightbox) return;
+if (lbCard) lbCard.classList.add('no-img');
+if (lbImg) { lbImg.removeAttribute('src'); lbImg.alt = ''; }
+const h3 = card.querySelector('h3');
+if (lbName) lbName.textContent = h3 ? h3.textContent : '';
+const jp = card.querySelector('.jp');
+const tag = card.querySelector('.tag');
+if (lbRole) lbRole.textContent = [jp && jp.textContent, tag && tag.textContent].filter(Boolean).join('  //  ');
+const p = card.querySelector('p');
+const extra = card.getAttribute('data-extra');
+if (lbDesc) lbDesc.textContent = (p ? p.textContent : '') + (extra ? ' ' + extra : '');
+lightbox.classList.add('open');
+});
+});
+
+document.querySelectorAll('.person-card').forEach((card) => {
+card.addEventListener('click', () => {
+if (!lightbox) return;
+if (lbCard) lbCard.classList.remove('no-img');
+const img = card.querySelector('img');
+if (img && lbImg) { lbImg.src = img.src; lbImg.alt = img.alt; }
+const name = card.querySelector('h4');
+if (name) lbName.textContent = name.textContent;
+const role = card.querySelector('.role');
+if (role) lbRole.textContent = role.textContent;
+const desc = card.querySelector('p');
+if (desc) lbDesc.textContent = desc.textContent;
+lightbox.classList.add('open');
+});
+});
+
+if (lightbox) {
+document.getElementById('lb-close').addEventListener('click', closeLb);
+lightbox.querySelector('.lb-backdrop').addEventListener('click', closeLb);
+window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+}
+
+// Quote Vault — click any card to copy his lines
+document.querySelectorAll('.quote-card').forEach((card) => {
+const copyLabel = card.querySelector('.q-copy');
+const originalLabel = copyLabel ? copyLabel.textContent : '';
+function markCopied() {
+card.classList.add('copied');
+if (copyLabel) copyLabel.textContent = '// Copied ✦';
+setTimeout(() => {
+card.classList.remove('copied');
+if (copyLabel) copyLabel.textContent = originalLabel;
+}, 1600);
+}
+async function copyQuote() {
+const textEl = card.querySelector('.quote-text');
+const text = ((textEl && (textEl.dataset.copy || textEl.textContent)) || '').trim();
+try {
+await navigator.clipboard.writeText(text);
+markCopied();
+} catch (e) {
+// Fallback for browsers without clipboard permission
+const ta = document.createElement('textarea');
+ta.value = text;
+ta.style.position = 'fixed';
+ta.style.opacity = '0';
+document.body.appendChild(ta);
+ta.select();
+try { document.execCommand('copy'); markCopied(); } catch (e2) {}
+document.body.removeChild(ta);
+}
+}
+card.addEventListener('click', copyQuote);
+card.addEventListener('keydown', (e) => {
+if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); copyQuote(); }
+});
+});
+})();
